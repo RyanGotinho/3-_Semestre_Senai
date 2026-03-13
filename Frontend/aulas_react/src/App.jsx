@@ -13,6 +13,7 @@ import Aula07 from "./components/Aula07.jsx";
 import Aula08 from "./components/Aula08.jsx";
 import Aula09 from "./components/Aula09.jsx";
 import Aula11 from "./components/Aula11.jsx";
+import Aula12 from "./components/Aula12.jsx";
 
 import { estilos } from './style/Estilos.jsx';
 import Aula07Perfil_Corrigido from "./components/Aula07Perfil_Corrigido.jsx";
@@ -41,6 +42,7 @@ const App = () => {
           <Aula08 />
           <Aula09 />
           <Aula11 />
+          <Aula12 />
 
 
         </div>
