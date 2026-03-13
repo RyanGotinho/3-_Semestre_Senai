@@ -3,7 +3,7 @@ import Aula05Exercicio from './Aula05_exercicio.jsx';
 
 export const Aula05 = () => {
     const botaoClique = () => {
-        alert('Voce cllicou no botão')
+        alert('Você clicou no botão')
         console.log('Clique no Botão');
     }
     const botaoduploclique = () => {
@@ -13,7 +13,7 @@ export const Aula05 = () => {
         console.log('Mouse entrou');
         event.target.style.backgroundColor = '#4c00ff';
     }
-    function saidaMaouse(event) {
+    function saidaMouse(event) {
         console.log('Mouse saiu');
         event.target.style.backgroundColor = '#ff0000';
     }
@@ -25,7 +25,7 @@ export const Aula05 = () => {
         
         <div style={estilos.cardAula}>
             <h2>Aula 05 -- Eventos de um Componentes</h2>
-            <h3>Os eeventos são fundamentais para criar interativibilidade em aplicadivos</h3>
+            <h3>Os eventos são fundamentais para criar interativibilidade em aplicadivos</h3>
             <hr />
             <p>Evento onlick - clique do usuario em qualquer elemento</p>
             <button onClick={botaoClique}>Clique aqui</button>
@@ -33,7 +33,7 @@ export const Aula05 = () => {
             <p onDoubleClick={() => { alert("duplo clique2") }}>Este paragrafo da 2 clique2</p>
             <hr />
 
-            <p>Evento onCharge - Sempre que um campo de entrada é alterdo</p>
+            <p>Evento onCharge - Sempre que um campo de entrada é alterado</p>
             <input onChange={(event) => alert(event.target.value)} type="text" placeholder='Digite algo...' />
             <select onChange={(event) => alert(event.target.value)}>
                 <option value="1A">1° A EM</option>
@@ -43,7 +43,7 @@ export const Aula05 = () => {
             </select>
             <hr />
             <p>evento onMouseEnter/ onMouseLeave</p>
-            <p onMouseEnter={entradaMouse} onMouseLeave={saidaMaouse}>passe o mause aqui</p>
+            <p onMouseEnter={entradaMouse} onMouseLeave={saidaMouse}>passe o mouse aqui</p>
 
             <hr />
 

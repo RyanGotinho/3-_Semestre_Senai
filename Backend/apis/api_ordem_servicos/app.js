@@ -1,0 +1,31 @@
+import express from 'express';
+import { BD, testarConexao } from './db.js';
+import rotasUsuarios from './src/routes/rotasUsuarios.js';
+import rotasDepartamentos from './src/routes/departamentos.js';
+import ordem_servicos from './src/routes/ordem_servicos.js';
+
+
+// USANDO O SWAGGER
+import swaggerUi from 'swagger-ui-express';
+import documentacao from './config/swagger.js';
+
+const app = express();
+app.use(express.json());
+app.use('/swagger', swaggerUi.serve, swaggerUi.setup(documentacao));
+
+app.get('/', async (req, res) => {
+    await testarConexao();
+    //res.status(200).json('API funcionando');
+    res.redirect('/swagger');
+});
+
+// UTILIZANDO ROTAS
+app.use(rotasUsuarios);
+app.use(rotasDepartamentos);
+app.use(ordem_servicos);
+
+const porta = 3000;
+app.listen(porta, () => {
+    console.log(`http://localhost:${porta}`);
+})
+

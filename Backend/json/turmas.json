@@ -1,0 +1,32 @@
+{
+    "simples": "Olá Mundo!",
+
+    "aluno": {
+        "nome": "Ryan",
+        "idade": 20,
+        "curso": "Engenharia de Software"
+    },
+
+    "listaAlunos": [
+        {"nome": "Ryan", "idade": 20, "curso": "Engenharia de Software"},
+        {"nome": "Maria", "idade": 22, "curso": "Medicina"},
+        {"nome": "João", "idade": 19, "curso": "Direito"}
+    ],
+
+"objetoDentroObjeto": {
+    "nome": "Daniel", 
+    "curso": {
+        "nome": "Engenharia de Software",
+        "periodo": "Noturno"
+    }
+},
+
+    "ListaDentroObjeto": {
+        "turma" : "3º B DS",
+        "alunos": [
+            {"nome": "Ryan", "idade": 20, "curso": "Engenharia de Software"},
+            {"nome": "Maria", "idade": 22, "curso": "Medicina"},
+            {"nome": "João", "idade": 19, "curso": "Direito"}
+        ]
+    }
+}

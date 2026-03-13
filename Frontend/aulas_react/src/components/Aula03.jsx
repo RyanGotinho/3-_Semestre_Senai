@@ -19,7 +19,7 @@ const Aula03 = () => {
 
         <hr />
 
-        <p style={ { color: 'darkorchild', fontWeight: 'bold' } }>Estilização Inline</p>
+        <p style={ { color: 'darkorchid', fontWeight: 'bold' } }>Estilização Inline</p>
         <p style={ { fontStyle: 'italic' } }>Estilos aplicados diretamente nos elementos como objeto</p>
 
         <hr />

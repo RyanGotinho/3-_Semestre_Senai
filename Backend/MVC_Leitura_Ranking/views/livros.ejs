@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Leituras com Ranking</title>
+    <style>
+        :root { --bg: #f6f7fb; --card: #ffffff; --muted: #6b7280; --primary: #10b981; --primary-dark: #059669; --danger: #ef4444; --warning: #f59e0b; --shadow: 0 8px 24px rgba(0,0,0,.06); --radius: 12px; }
+        body{ margin:0; font-family:Inter,Arial,Helvetica,sans-serif; background:var(--bg); color:#111827 }
+        .wrap{ max-width:1100px; margin:40px auto; padding:0 16px; display:grid; grid-template-columns: 1fr 320px; gap:16px }
+        .card{ background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px }
+        h1,h2{ margin:8px 0 }
+        .list{ display:flex; flex-direction:column; gap:12px; margin-bottom:24px }
+        .item{ display:flex; justify-content:space-between; align-items:center; background:#f3f4f6; border-radius:10px; padding:14px 16px }
+        .badge{ font-size:12px; padding:4px 8px; border-radius:999px; background:#e5e7eb; color:#374151; margin-left:8px }
+        .badge.lido{ background:#d1fae5; color:#065f46 }
+        .muted{ color:var(--muted) }
+        .row{ display:grid; grid-template-columns: 1fr 1fr 120px; gap:8px }
+        input{ padding:12px; border-radius:8px; border:1px solid #e5e7eb }
+        button{ padding:12px; border:none; border-radius:8px; background:var(--primary); color:white; cursor:pointer }
+        .warning{ background:var(--warning) }
+        .ranking-list{ display:flex; flex-direction:column; gap:8px }
+        .rank-item{ display:flex; justify-content:space-between; align-items:center; background:#f9fafb; padding:10px; border-radius:8px }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="card">
+            <h1>Lista de Leitura</h1>
+            <% livros.forEach(l=> { %>
+                <div class="item">
+                    <div>
+                        <strong><%= l.descricao() %></strong>
+                        <small class="badge"><%= l.verificarTamanho() %></small>
+                        <% if(l.lido) { %>
+                            <small class="badge lido">Lido</small>
+                        <% } %>
+                        <div class="muted"><%= l.paginas %> páginas</div>
+                    </div>
+                    <div class="actions">
+                        <form action="/livros/marcar-lido" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="<%= l.id %>" />
+                            <button class="warning" <%= l.lido ? 'disabled' : '' %>><%= l.lido ? 'Já Lido' : 'Marcar como lido' %></button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+
+            <h2 style="text-align:center; margin: 16px 0 8px">Adicionar Livro</h2>
+            <form action="/livros" method="POST" class="row">
+                <input type="text" name="titulo" placeholder="Título" required />
+                <input type="text" name="autor" placeholder="Autor" required />
+                <input type="number" name="paginas" placeholder="Páginas" min="1" required />
+                <button type="submit">Adicionar</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Ranking de Leitores</h2>
+            <div class="ranking-list">
+                <% rankings.forEach((r, index) => { %>
+                    <div class="rank-item">
+                        <div>
+                            <strong><%= index + 1 %>. <%= r.nome %></strong>
+                            <div class="muted"><%= r.nivel %></div>
+                        </div>
+                        <div>
+                            <span class="badge"><%= r.pontuacao %> pts</span>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

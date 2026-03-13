@@ -1,0 +1,52 @@
+{
+  &quot;academia&quot;: &quot;FitLife Training Center&quot;,
+  &quot;localizacao&quot;: {
+    &quot;endereco&quot;: &quot;Av. Brasil, 505&quot;,
+    &quot;cidade&quot;: &quot;Araçatuba&quot;,
+    &quot;estado&quot;: &quot;SP&quot;
+  },
+  &quot;planos&quot;: [
+    { &quot;nome&quot;: &quot;Mensal&quot;, &quot;valor&quot;: 120, &quot;acesso&quot;: &quot;Básico&quot; },
+    { &quot;nome&quot;: &quot;Trimestral&quot;, &quot;valor&quot;: 300, &quot;acesso&quot;: &quot;Intermediário&quot; },
+    { &quot;nome&quot;: &quot;Anual&quot;, &quot;valor&quot;: 900, &quot;acesso&quot;: &quot;Premium&quot; }
+  ],
+  &quot;alunos&quot;: [
+    {
+      &quot;nome&quot;: &quot;Ana Souza&quot;,
+      &quot;idade&quot;: 22,
+      &quot;plano&quot;: &quot;Mensal&quot;,
+      &quot;treino&quot;: {
+        &quot;dias&quot;: [&quot;Segunda&quot;, &quot;Quarta&quot;, &quot;Sexta&quot;],
+        &quot;foco&quot;: &quot;Hipertrofia&quot;,
+        &quot;exercicios&quot;: [
+          { &quot;nome&quot;: &quot;Supino Reto&quot;, &quot;series&quot;: 4, &quot;reps&quot;: 10 },
+          { &quot;nome&quot;: &quot;Agachamento Livre&quot;, &quot;series&quot;: 4, &quot;reps&quot;: 12 }
+        ]
+      }
+    },
+    {
+      &quot;nome&quot;: &quot;Carlos Almeida&quot;,
+      &quot;idade&quot;: 28,
+      &quot;plano&quot;: &quot;Anual&quot;,
+      &quot;treino&quot;: {
+        &quot;dias&quot;: [&quot;Terça&quot;, &quot;Quinta&quot;],
+        &quot;foco&quot;: &quot;Resistência&quot;,
+        &quot;exercicios&quot;: [
+          { &quot;nome&quot;: &quot;Corrida&quot;, &quot;series&quot;: 1, &quot;reps&quot;: 20 },
+          { &quot;nome&quot;: &quot;Puxada Frontal&quot;, &quot;series&quot;: 3, &quot;reps&quot;: 12 }
+        ]
+      }
+    }
+  ],
+  &quot;professores&quot;: [
+    {
+      &quot;nome&quot;: &quot;Marcos Pereira&quot;,
+      &quot;especialidade&quot;: &quot;Musculação&quot;,
+      &quot;avaliacoes&quot;: [5, 4, 5]
+    },
+    {
+      &quot;nome&quot;: &quot;Beatriz Ramos&quot;,
+      &quot;especialidade&quot;: &quot;Funcional&quot;,
+      &quot;avaliacoes&quot;: [4, 4, 5]
+    }
+  ]
